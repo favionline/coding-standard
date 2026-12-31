@@ -9,4 +9,9 @@
 			</property>
 		</properties>
 	</rule>
+	<rule ref="SlevomatCodingStandard.TypeHints.PropertyTypeHint">
+		<properties>
+			<property name="enableNativeTypeHint" value="false"/><!-- properties are typed only by annotations for now -->
+		</properties>
+	</rule>
 </ruleset>
