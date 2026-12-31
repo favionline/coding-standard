@@ -47,6 +47,14 @@ abstract class TestCase extends \PHPUnit\Framework\TestCase
 		$codeSniffer->init();
 
 		if (count($sniffProperties) > 0) {
+			if (version_compare(PhpCsConfig::VERSION, '3.8.0', '>=')) {
+				$sniffProperties = array_map(function ($value): array {
+					return [
+						'scope' => 'sniff',
+						'value' => $value,
+					];
+				}, $sniffProperties);
+			}
 			$codeSniffer->ruleset->ruleset[$this->getSniffName()]['properties'] = $sniffProperties;
 		}
 
